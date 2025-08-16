@@ -1,0 +1,23 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.Views.CartPage"
+             Title="My Cart">
+    <StackLayout Padding="20">
+        <Entry x:Name="emailEntry" Placeholder="Enter your email" />
+        
+        <CollectionView x:Name="cartList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Padding="10" BackgroundColor="#eeeeee" Margin="5">
+                        <Label Text="{Binding Name}" FontAttributes="Bold" />
+                        <Label Text="{Binding Day}" />
+                        <Label Text="{Binding Time}" />
+                        <Label Text="{Binding Price, StringFormat='${0}'}" />
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <Button Text="Confirm Booking" Clicked="OnConfirmBookingClicked" />
+    </StackLayout>
+</ContentPage>

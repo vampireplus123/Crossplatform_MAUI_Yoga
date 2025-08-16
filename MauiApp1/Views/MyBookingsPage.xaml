@@ -1,0 +1,28 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.Views.MyBookingsPage"
+             Title="My Bookings">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label Text="Your Bookings" FontSize="20" FontAttributes="Bold" />
+
+        <CollectionView x:Name="BookingsCollectionView" ItemsSource="{Binding UserBookings}" HeightRequest="400">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="LightGray" CornerRadius="8" Padding="10" Margin="0,5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding ClassName}" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding Day}" />
+                            <Label Text="{Binding Time}" />
+                            <Label Text="{Binding Price, StringFormat='Price: {0:C}'}" />
+                            <Button Text="Cancel Booking" Clicked="OnCancelBookingClicked" CommandParameter="{Binding .}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>
